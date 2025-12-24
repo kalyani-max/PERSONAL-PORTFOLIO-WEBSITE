@@ -1,0 +1,97 @@
+:root{
+    --bg: #ffffff;
+    --text: #222222;
+    --muted: #666666;
+    --accent: #e4a1b0;
+    --section-bg: #f7f7f7;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:14px 36px;z-index:40;
+    background:rgba(255,255,255,0.06);backdrop-filter: blur(6px);color:var(--text);
+    box-shadow:0 2px 10px rgba(15,15,15,0.06);
+}
+.navbar .logo{font-weight:700;letter-spacing:0.4px}
+.navbar ul{list-style:none;display:flex;gap:18px;align-items:center}
+.navbar a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:6px;transition:color .18s,background .18s}
+.navbar a:hover,.navbar a:focus{color:var(--text);background:rgba(0,0,0,0.04)}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;padding:0 8vw;position:relative;overflow:hidden;background:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35),rgba(0,0,0,0.25));mix-blend-mode:multiply;z-index:0}
+.hero-text{position:relative;z-index:1;color:#fff;max-width:760px}
+.hero-text h1{font-size:clamp(28px,6vw,48px);line-height:1.02;margin-bottom:12px;font-weight:800}
+.hero-text .name{color:var(--accent)}
+.subtitle{font-size:clamp(16px,2.6vw,20px);color:rgba(255,255,255,0.92);margin-bottom:18px}
+
+.hero-cta{margin-top:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--accent);color:white;box-shadow:0 6px 20px rgba(228,161,176,0.12);transition:transform .18s ease,box-shadow .18s}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(228,161,176,0.16)}
+.btn-outline{background:transparent;color:white;border:1px solid rgba(255,255,255,0.16)}
+
+/* SECTIONS */
+.section{padding:80px 20px;text-align:center}
+.section h2{margin-bottom:20px;font-size:28px}
+.bg{background:var(--section-bg)}
+
+/* SKILLS */
+.skills{display:flex;justify-content:center;flex-wrap:wrap;gap:22px}
+.skill{width:100px;height:100px;background:var(--accent);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .18s,box-shadow .18s}
+.skill:hover{transform:translateY(-6px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+
+/* PORTFOLIO */
+.portfolio {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.project {
+    width: 260px;
+    height: 160px;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer{background:#222;color:white;text-align:center;padding:18px}
+
+/* small utilities */
+a{color:inherit}
+
+/* Typing cursor style */
+.typing::after{content:"|";margin-left:6px;opacity:0.8}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero-text{animation:fadeIn .9s ease both}
+
+.highlight {
+    color: #ff63f202;
+    font-weight: 600;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+    .navbar ul{display:none}
+    .hero{padding:40px 6vw;text-align:left}
+    .hero-text{text-align:left}
+}
